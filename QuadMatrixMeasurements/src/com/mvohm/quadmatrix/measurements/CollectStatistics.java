@@ -26,6 +26,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
@@ -42,6 +43,11 @@ import com.mvohm.quadmatrix.BigDecimalMatrix;
  * 
  * Complete execution may take up to 48 hours or even more,
  * depending on the machine performance.   
+ * It can be shortened with system properties, e.g. {@code -Dsizes=400 -DminIterations=3 -DmaxTime=120}:<ul>
+ * <li>{@code sizes} -- comma-separated sizes of the matrices, {@code 50,100,200,400} by default;
+ * <li>{@code minIterations} -- the minimum number of iterations, 20 by default (the first one is not timed);
+ * <li>{@code maxTime} -- time in seconds for each combination of operation, type and size, 30 by default,
+ *  can be exceeded to perform the minimum number of iterations.</ul>
  */
 
 public class CollectStatistics {
@@ -85,18 +91,14 @@ public class CollectStatistics {
   };
 
   /** Sizes of matrices to test */
-  int [] sizes = new int[] {
-     50,
-    100,
-    200,
-    400,
-  };
+  int [] sizes = Arrays.stream(System.getProperty("sizes", "50,100,200,400").split(","))
+                       .map(String::trim).mapToInt(Integer::parseInt).toArray();
 
   static final long WARMUP_TIME =     3_000; // Start timing after warmup of 3 seconds after the start of the execution
   static final int WARMUP_COUNT =     1_000; // Start timing after warmup of 1000 test iterations, if they take less than WARMUP_TIME 
   static final int MAX_ITERATIONS = 100_000; // For fast methods, do max 100,000 iterations
-  static final int MIN_ITERATIONS =      20; // Do at least 20 iterations
-  static final long MAXTIME_MS =     30_000; // max 30 seconds per every type + operation;
+  static final int MIN_ITERATIONS = Integer.getInteger("minIterations", 20);     // Do at least 20 iterations
+  static final long MAXTIME_MS =    Long.getLong("maxTime", 30) * 1_000;         // max 30 seconds per every type + operation;
 
   interface TesterMaker {
     OperationTester make(int size);
@@ -200,6 +202,9 @@ public class CollectStatistics {
   private void run() throws IOException {
     Locale.setDefault(Locale.US);
     output = openOutput();
+    write("# %s %s, Java %s", System.getProperty("java.vm.name"), System.getProperty("java.vm.version"), System.getProperty("java.version"));
+    write("# sizes: %s, min. iterations: %s, max. time: %s s", Arrays.toString(sizes), MIN_ITERATIONS, MAXTIME_MS / 1000);
+    write();
     for (final Operations operation: Operations.values()) {
       testOperation(operation);
     }
@@ -354,17 +359,15 @@ public class CollectStatistics {
   }
 
   private static PrintStream openOutput() throws IOException {
-    final String dataPath = System.getProperty("user.dir") + "\\Results\\";
     // Bug fix 2024-12-30 18:53:43: Create the folder if it does not exist
-    final Path path = Paths.get(dataPath, new String[] {});
+    final Path path = Paths.get(System.getProperty("user.dir"), "Results");
     if (!Files.exists(path)) {
       Files.createDirectory(path);
     }
     final SimpleDateFormat dateFormat = new SimpleDateFormat("yyMMdd_HHmm");
     final Date now = new Date();
     final String dateStr = dateFormat.format(now);
-    final String fileName = dataPath + "stats_" + dateStr + ".txt";
-    final PrintStream out = new PrintStream(fileName);
+    final PrintStream out = new PrintStream(path.resolve("stats_" + dateStr + ".txt").toFile());
     return out;
   };
 
