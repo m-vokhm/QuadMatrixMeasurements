@@ -590,13 +590,17 @@ public class MatrixData {
 
   public ErrorSet quadrupleMultiplicationErrors() {
     checkPurpose(performerMethodName(), Purpose.MATRIX_SOLUTION);
-    final QuadrupleMatrix matrix = new QuadrupleMatrix(matrixData, true);
-    quadrupleMatrixX = makeQuadrupleMatrixX();
-    final Quadruple[][] expectedProduct = multiply(matrix.getQuadrupleData(), quadrupleMatrixX);
+
+    // Products of values converted from doubles, and their sums, would be exact, so the factors use all the bits
+    // of the mantissa, and the expected product is computed with BigDecimals, without rounding
+    final QuadrupleMatrix matrix = new QuadrupleMatrix(randomQuadrupleMatrix(size, RANGE_BOTTOM, RANGE_TOP), true);
+    quadrupleMatrixX = randomQuadrupleMatrix(size, RANGE_BOTTOM, RANGE_TOP);
+    final BigDecimal[][] expectedProduct = multiply(convertToBigDecimals(matrix.getQuadrupleData()),
+                                                    convertToBigDecimals(quadrupleMatrixX));
     time = -System.nanoTime();
     final Matrix actualProduct = matrix.multiply(quadrupleMatrixX);
     time += System.nanoTime();
-    return findErrors(expectedProduct, actualProduct.getQuadrupleData()).setTime(time);
+    return findErrors(expectedProduct, convertToBigDecimals(actualProduct.getQuadrupleData())).setTime(time);
   }
 
   public ErrorSet bigDecimalMultiplicationErrors() {

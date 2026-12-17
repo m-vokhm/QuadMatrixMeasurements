@@ -171,6 +171,20 @@ public class MatrixDataGenerators {
     return result;
   }
 
+  /**
+   * A dense matrix filled with random Quadruple values ranged from rangedFrom to rangedTo.
+   * Unlike values converted from doubles, they use all the bits of the mantissa.
+   * @param size
+   * @return
+   */
+  public static Quadruple[][] randomQuadrupleMatrix(int size, double rangedFrom, double rangedTo) {
+    final Quadruple[][] result = new Quadruple[size][size];
+    for (int i = 0; i < size; i++)
+      for (int j = 0; j < size; j++)
+        result[i][j] = Quadruple.nextRandom(random).multiply(rangedTo - rangedFrom).add(rangedFrom);
+    return result;
+  }
+
   public static double[][] randomGaussianMatrix(int size) {
     final double[][] result = new double[size][];
     for (int i = 0; i < size; i++)
