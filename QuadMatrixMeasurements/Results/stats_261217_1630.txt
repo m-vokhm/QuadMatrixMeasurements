@@ -1,0 +1,225 @@
+# OpenJDK 64-Bit Server VM 21.0.13.0.3+5-LTS, Java 21.0.13.0.3
+# sizes: [400], min. iterations: 3, max. time: 60 s
+
+Statistics for SIMPLE_VECTOR_SOLUTION on JAMA
+    Size:    	         400
+    Errors:  	   1.446e-13
+    Time, ms:	      11.595
+
+Statistics for SIMPLE_VECTOR_SOLUTION on DOUBLE_MATRIX
+    Size:    	         400
+    Errors:  	   1.624e-13
+    Time, ms:	       4.054
+
+Statistics for SIMPLE_VECTOR_SOLUTION on QUADRUPLE_MATRIX
+    Size:    	         400
+    Errors:  	   1.445e-36
+    Time, ms:	     535.187
+
+Statistics for SIMPLE_VECTOR_SOLUTION on BIGDECIMAL_MATRIX_40
+    Size:    	         400
+    Errors:  	   7.414e-38
+    Time, ms:	    9582.658
+
+Statistics for SIMPLE_VECTOR_SOLUTION on BIGDECIMAL_MATRIX_80
+    Size:    	         400
+    Errors:  	   8.073e-77
+    Time, ms:	   13075.641
+
+
+ACCURATE_VECTOR_SOLUTION for JAMA not implemented
+
+Statistics for ACCURATE_VECTOR_SOLUTION on DOUBLE_MATRIX
+    Size:    	         400
+    Errors:  	   1.962e-15
+    Time, ms:	       9.541
+
+Statistics for ACCURATE_VECTOR_SOLUTION on QUADRUPLE_MATRIX
+    Size:    	         400
+    Errors:  	   8.213e-39
+    Time, ms:	     694.925
+
+Statistics for ACCURATE_VECTOR_SOLUTION on BIGDECIMAL_MATRIX_40
+    Size:    	         400
+    Errors:  	   1.862e-39
+    Time, ms:	   11060.603
+
+Statistics for ACCURATE_VECTOR_SOLUTION on BIGDECIMAL_MATRIX_80
+    Size:    	         400
+    Errors:  	   2.564e-79
+    Time, ms:	   14689.525
+
+
+Statistics for SIMPLE_SPD_SOLUTION on JAMA
+    Size:    	         400
+    Errors:  	   1.148e-13
+    Time, ms:	       5.823
+
+Statistics for SIMPLE_SPD_SOLUTION on DOUBLE_MATRIX
+    Size:    	         400
+    Errors:  	   1.149e-13
+    Time, ms:	       5.698
+
+Statistics for SIMPLE_SPD_SOLUTION on QUADRUPLE_MATRIX
+    Size:    	         400
+    Errors:  	   1.597e-36
+    Time, ms:	     392.360
+
+Statistics for SIMPLE_SPD_SOLUTION on BIGDECIMAL_MATRIX_40
+    Size:    	         400
+    Errors:  	   2.532e-37
+    Time, ms:	    4046.069
+
+Statistics for SIMPLE_SPD_SOLUTION on BIGDECIMAL_MATRIX_80
+    Size:    	         400
+    Errors:  	   2.508e-77
+    Time, ms:	    5961.030
+
+
+ACCURATE_SPD_SOLUTION for JAMA not implemented
+
+Statistics for ACCURATE_SPD_SOLUTION on DOUBLE_MATRIX
+    Size:    	         400
+    Errors:  	   1.752e-14
+    Time, ms:	      10.899
+
+Statistics for ACCURATE_SPD_SOLUTION on QUADRUPLE_MATRIX
+    Size:    	         400
+    Errors:  	   1.737e-37
+    Time, ms:	     524.347
+
+Statistics for ACCURATE_SPD_SOLUTION on BIGDECIMAL_MATRIX_40
+    Size:    	         400
+    Errors:  	   1.573e-38
+    Time, ms:	    5107.720
+
+Statistics for ACCURATE_SPD_SOLUTION on BIGDECIMAL_MATRIX_80
+    Size:    	         400
+    Errors:  	   1.599e-78
+    Time, ms:	    7438.941
+
+
+Statistics for SIMPLE_MATRIX_SOLUTION on JAMA
+    Size:    	         400
+    Errors:  	   6.277e-14
+    Time, ms:	      41.147
+
+Statistics for SIMPLE_MATRIX_SOLUTION on DOUBLE_MATRIX
+    Size:    	         400
+    Errors:  	   3.862e-14
+    Time, ms:	      30.466
+
+Statistics for SIMPLE_MATRIX_SOLUTION on QUADRUPLE_MATRIX
+    Size:    	         400
+    Errors:  	   1.005e-36
+    Time, ms:	    2296.367
+
+Statistics for SIMPLE_MATRIX_SOLUTION on BIGDECIMAL_MATRIX_40
+    Size:    	         400
+    Errors:  	   7.207e-37
+    Time, ms:	   37805.528
+
+Statistics for SIMPLE_MATRIX_SOLUTION on BIGDECIMAL_MATRIX_80
+    Size:    	         400
+    Errors:  	   6.544e-78
+    Time, ms:	   51551.142
+
+
+ACCURATE_MATRIX_SOLUTION for JAMA not implemented
+
+Statistics for ACCURATE_MATRIX_SOLUTION on DOUBLE_MATRIX
+    Size:    	         400
+    Errors:  	   6.286e-15
+    Time, ms:	     474.441
+
+Statistics for ACCURATE_MATRIX_SOLUTION on QUADRUPLE_MATRIX
+    Size:    	         400
+    Errors:  	   4.500e-39
+    Time, ms:	   81546.794
+
+Statistics for ACCURATE_MATRIX_SOLUTION on BIGDECIMAL_MATRIX_40
+    Size:    	         400
+    Errors:  	   4.951e-40
+    Time, ms:	  543895.682
+
+Statistics for ACCURATE_MATRIX_SOLUTION on BIGDECIMAL_MATRIX_80
+    Size:    	         400
+    Errors:  	   2.973e-80
+    Time, ms:	  905572.218
+
+
+Statistics for SIMPLE_INVERSION on JAMA
+    Size:    	         400
+    Errors:  	   6.535e-14
+    Time, ms:	      41.270
+
+Statistics for SIMPLE_INVERSION on DOUBLE_MATRIX
+    Size:    	         400
+    Errors:  	   3.700e-14
+    Time, ms:	      29.448
+
+Statistics for SIMPLE_INVERSION on QUADRUPLE_MATRIX
+    Size:    	         400
+    Errors:  	   3.371e-37
+    Time, ms:	    1971.430
+
+Statistics for SIMPLE_INVERSION on BIGDECIMAL_MATRIX_40
+    Size:    	         400
+    Errors:  	   3.527e-38
+    Time, ms:	   28308.956
+
+Statistics for SIMPLE_INVERSION on BIGDECIMAL_MATRIX_80
+    Size:    	         400
+    Errors:  	   8.222e-78
+    Time, ms:	   38501.916
+
+
+ACCURATE_INVERSION for JAMA not implemented
+
+Statistics for ACCURATE_INVERSION on DOUBLE_MATRIX
+    Size:    	         400
+    Errors:  	   5.742e-16
+    Time, ms:	     447.654
+
+Statistics for ACCURATE_INVERSION on QUADRUPLE_MATRIX
+    Size:    	         400
+    Errors:  	   5.206e-38
+    Time, ms:	   65645.461
+
+Statistics for ACCURATE_INVERSION on BIGDECIMAL_MATRIX_40
+    Size:    	         400
+    Errors:  	   4.281e-40
+    Time, ms:	  536100.890
+
+Statistics for ACCURATE_INVERSION on BIGDECIMAL_MATRIX_80
+    Size:    	         400
+    Errors:  	   1.296e-79
+    Time, ms:	  720219.523
+
+
+Statistics for MULTIPLICATION on JAMA
+    Size:    	         400
+    Errors:  	   1.271e-18
+    Time, ms:	      38.010
+
+Statistics for MULTIPLICATION on DOUBLE_MATRIX
+    Size:    	         400
+    Errors:  	   1.602e-19
+    Time, ms:	      12.687
+
+Statistics for MULTIPLICATION on QUADRUPLE_MATRIX
+    Size:    	         400
+    Errors:  	   1.194e-40
+    Time, ms:	    4477.246
+
+Statistics for MULTIPLICATION on BIGDECIMAL_MATRIX_40
+    Size:    	         400
+    Errors:  	   8.007e-42
+    Time, ms:	   30054.699
+
+Statistics for MULTIPLICATION on BIGDECIMAL_MATRIX_80
+    Size:    	         400
+    Errors:  	   7.934e-82
+    Time, ms:	   32449.412
+
+
